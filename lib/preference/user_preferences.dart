@@ -2399,6 +2399,46 @@ class UserPreferences extends ChangeNotifier {
         defaultValue: false,
       );
 
+  /// How far through the first-run setup this server and user have been taken.
+  ///
+  /// A version rather than a flag, so a release that adds a step can show only
+  /// the new one instead of asking everything again. Kept per server and user
+  /// because a second server is a fresh set of libraries worth arranging, and
+  /// kept out of the synced fields so a new device asks rather than inheriting
+  /// somebody else's answer.
+  static Preference<int> setupWizardVersionForServer(String serverKey) =>
+      Preference(
+        key: 'pref_setup_wizard_version_$serverKey',
+        defaultValue: 0,
+      );
+
+  /// Bumped only when a release adds a step that earns its place. Everything
+  /// already answered stays answered.
+  static const setupWizardVersion = 1;
+
+  /// Keeps the wizard away from an install that predates it.
+  ///
+  /// Somebody already signed in has been living with these settings for as
+  /// long as they have used the app, so a first-run wizard has nothing to tell
+  /// them. About still offers it to anyone who goes looking.
+  ///
+  /// Read for presence as well as value by [markSetupWizardMigrated], which is
+  /// what keeps the decision to a single startup.
+  static final setupWizardSuppressed = Preference(
+    key: 'pref_setup_wizard_suppressed',
+    defaultValue: false,
+  );
+
+  /// Settles once, on the first launch that has this preference, whether the
+  /// wizard should ever open on its own here. A fresh install has nobody
+  /// signed in yet, so it is left alone and asked after sign-in.
+  Future<void> markSetupWizardMigrated() async {
+    if (containsPreferenceKey(setupWizardSuppressed.key)) return;
+    final signedIn =
+        get(lastServerId).isNotEmpty && get(lastUserId).isNotEmpty;
+    await set(setupWizardSuppressed, signedIn);
+  }
+
   static final confirmExit = Preference(
     key: 'confirm_exit',
     defaultValue: true,

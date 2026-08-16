@@ -9528,5 +9528,89 @@
   "scrollSensitivitySubtitle": "How far one mouse wheel notch scrolls",
   "@scrollSensitivitySubtitle": {
     "description": "Explains the desktop scroll sensitivity slider."
+  },
+  "setupSkip": "Skip setup",
+  "@setupSkip": {
+    "description": "Leaves the first-run setup wizard without answering anything"
+  },
+  "setupNotNow": "Not now",
+  "@setupNotNow": {
+    "description": "Passes on one setup question and moves to the next"
+  },
+  "setupMediaBarQuestion": "How should the top of your Home screen look?",
+  "@setupMediaBarQuestion": {
+    "description": "Setup wizard question for the media bar style"
+  },
+  "setupHomeRowsQuestion": "How should your rows look?",
+  "@setupHomeRowsQuestion": {
+    "description": "Setup wizard question for the home row style"
+  },
+  "setupDetailQuestion": "How should a movie or show look when you open it?",
+  "@setupDetailQuestion": {
+    "description": "Setup wizard question for the detail screen style"
+  },
+  "setupTourQuestion": "You're set. Here's what else is in here.",
+  "@setupTourQuestion": {
+    "description": "Heading of the final setup wizard screen"
+  },
+  "setupStyleClassic": "Classic",
+  "@setupStyleClassic": {
+    "description": "Name of the original layout, offered in the setup wizard"
+  },
+  "setupStyleModern": "Modern",
+  "@setupStyleModern": {
+    "description": "Name of the newer layout, offered in the setup wizard"
+  },
+  "setupRowsClassicHint": "Compact. More rows on screen at once.",
+  "@setupRowsClassicHint": {
+    "description": "What the classic home row style gives you"
+  },
+  "setupRowsModernHint": "Larger cards with titles underneath.",
+  "@setupRowsModernHint": {
+    "description": "What the modern home row style gives you"
+  },
+  "setupDetailClassicHint": "Everything centred in one stack.",
+  "@setupDetailClassicHint": {
+    "description": "What the classic detail screen style gives you"
+  },
+  "setupDetailModernHint": "Cinematic, with tabs for cast and extras.",
+  "@setupDetailModernHint": {
+    "description": "What the modern detail screen style gives you"
+  },
+  "setupPickALook": "Pick a look",
+  "@setupPickALook": {
+    "description": "Label above the theme swatches on the final setup screen"
+  },
+  "setupTourSyncPlayHint": "Watch in step with friends",
+  "@setupTourSyncPlayHint": {
+    "description": "One-line description of SyncPlay on the final setup screen"
+  },
+  "setupTourRequestsHint": "Ask for what is missing",
+  "@setupTourRequestsHint": {
+    "description": "One-line description of requests on the final setup screen"
+  },
+  "setupTourLiveTvHint": "Guide and recordings",
+  "@setupTourLiveTvHint": {
+    "description": "One-line description of Live TV on the final setup screen"
+  },
+  "setupTourSettingsHint": "Everything else, any time",
+  "@setupTourSettingsHint": {
+    "description": "One-line description of the settings tile on the final setup screen"
+  },
+  "runSetupAgain": "Run setup again",
+  "@runSetupAgain": {
+    "description": "Starts the first-run setup wizard again from settings"
+  },
+  "mediaBarModeBookshelf": "Bookshelf",
+  "@mediaBarModeBookshelf": {
+    "description": "Media bar style option: Bookshelf"
+  },
+  "mediaBarModeGallery": "Gallery",
+  "@mediaBarModeGallery": {
+    "description": "Media bar style option: Gallery"
+  },
+  "mediaBarModeBanner": "Banner",
+  "@mediaBarModeBanner": {
+    "description": "Media bar style option: Banner"
   }
 }

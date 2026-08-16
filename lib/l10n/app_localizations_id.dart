@@ -10688,4 +10688,70 @@ class AppLocalizationsId extends AppLocalizations {
   @override
   String get scrollSensitivitySubtitle =>
       'How far one mouse wheel notch scrolls';
+
+  @override
+  String get setupSkip => 'Skip setup';
+
+  @override
+  String get setupNotNow => 'Not now';
+
+  @override
+  String get setupMediaBarQuestion =>
+      'How should the top of your Home screen look?';
+
+  @override
+  String get setupHomeRowsQuestion => 'How should your rows look?';
+
+  @override
+  String get setupDetailQuestion =>
+      'How should a movie or show look when you open it?';
+
+  @override
+  String get setupTourQuestion => 'You\'re set. Here\'s what else is in here.';
+
+  @override
+  String get setupStyleClassic => 'Classic';
+
+  @override
+  String get setupStyleModern => 'Modern';
+
+  @override
+  String get setupRowsClassicHint => 'Compact. More rows on screen at once.';
+
+  @override
+  String get setupRowsModernHint => 'Larger cards with titles underneath.';
+
+  @override
+  String get setupDetailClassicHint => 'Everything centred in one stack.';
+
+  @override
+  String get setupDetailModernHint =>
+      'Cinematic, with tabs for cast and extras.';
+
+  @override
+  String get setupPickALook => 'Pick a look';
+
+  @override
+  String get setupTourSyncPlayHint => 'Watch in step with friends';
+
+  @override
+  String get setupTourRequestsHint => 'Ask for what is missing';
+
+  @override
+  String get setupTourLiveTvHint => 'Guide and recordings';
+
+  @override
+  String get setupTourSettingsHint => 'Everything else, any time';
+
+  @override
+  String get runSetupAgain => 'Run setup again';
+
+  @override
+  String get mediaBarModeBookshelf => 'Bookshelf';
+
+  @override
+  String get mediaBarModeGallery => 'Gallery';
+
+  @override
+  String get mediaBarModeBanner => 'Banner';
 }

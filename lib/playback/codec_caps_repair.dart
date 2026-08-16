@@ -1,3 +1,22 @@
+import 'package:flutter/services.dart';
+
+import '../util/platform_detection.dart';
+
+/// The Android platform channel the codec probe answers on.
+const codecCapsChannel = MethodChannel('org.moonfin.androidtv/platform');
+
+/// Asks the device what it can decode. Null when the probe answered nothing.
+///
+/// Software decoders are only worth enumerating where the CPU might actually
+/// carry a stream, so a TV box is asked about its hardware alone.
+Future<Map<String, dynamic>?> queryCodecCaps() async {
+  final raw = await codecCapsChannel.invokeMethod<Map<dynamic, dynamic>>(
+    'mediaCodecCapabilities',
+    <String, dynamic>{'includeSoftwareDecoders': !PlatformDetection.isTV},
+  );
+  return raw?.map((key, value) => MapEntry(key.toString(), value));
+}
+
 /// AVC Level 4.1 (1080p), the decode floor every Android device running this
 /// app clears.
 const int avcFloorLevel = 41;

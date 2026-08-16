@@ -190,16 +190,6 @@ Future<void> _detectAndSetDisplayCapabilities() async {
   } catch (_) {}
 }
 
-Future<Map<String, dynamic>?> _queryCodecCaps(MethodChannel channel) async {
-  final raw = await channel.invokeMethod<Map<dynamic, dynamic>>(
-    'mediaCodecCapabilities',
-    <String, dynamic>{
-      'includeSoftwareDecoders': !PlatformDetection.isTV,
-    },
-  );
-  return raw?.map((key, value) => MapEntry(key.toString(), value));
-}
-
 /// Re-probes in the background when the startup probe threw or came back
 /// looking wrong. The native query enumerates codecs on the platform main
 /// thread, so the retries must never extend the launch path. The device
@@ -211,13 +201,13 @@ Future<Map<String, dynamic>?> _queryCodecCaps(MethodChannel channel) async {
 /// arrives, and the retries only stop early once one carries HEVC, since a
 /// result without it is either a partial enumeration worth another look or a
 /// device that really lacks the decoder and loses nothing to the re-probes.
-Future<void> _retryCodecCapsOffLaunchPath(MethodChannel channel) async {
+Future<void> _retryCodecCapsOffLaunchPath() async {
   var delay = const Duration(seconds: 2);
   for (var i = 0; i < 4; i++) {
     await Future<void>.delayed(delay);
     delay *= 2;
     try {
-      final caps = await _queryCodecCaps(channel);
+      final caps = await queryCodecCaps();
       if (caps == null || codecCapsLookDegenerate(caps)) continue;
       PlatformDetection.setMediaCodecCapabilities(caps);
       if (!codecCapsLookIncomplete(caps)) return;
@@ -229,9 +219,8 @@ Future<void> _retryCodecCapsOffLaunchPath(MethodChannel channel) async {
 
 Future<void> _detectAndSetCodecCapabilities() async {
   if (!PlatformDetection.isAndroid) return;
-  const channel = MethodChannel('org.moonfin.androidtv/platform');
   try {
-    final codecCaps = await _queryCodecCaps(channel);
+    final codecCaps = await queryCodecCaps();
     if (codecCaps != null) {
       // A degenerate cold-start result would otherwise poison the device
       // profile until app restart, leaving playback broken rather than just
@@ -244,14 +233,13 @@ Future<void> _detectAndSetCodecCapabilities() async {
       // enumeration, seen in the field as a box whose HEVC decoder vanished
       // for one launch and every HEVC library transcoding until a restart.
       if (degenerate || codecCapsLookIncomplete(codecCaps)) {
-        unawaited(_retryCodecCapsOffLaunchPath(channel));
+        unawaited(_retryCodecCapsOffLaunchPath());
       }
       return;
     }
 
-    final legacyDvCaps = await channel.invokeMethod<Map<dynamic, dynamic>>(
-      'dolbyVisionCodecCapabilities',
-    );
+    final legacyDvCaps = await codecCapsChannel
+        .invokeMethod<Map<dynamic, dynamic>>('dolbyVisionCodecCapabilities');
     PlatformDetection.setDolbyVisionCodecCapabilities(
       legacyDvCaps?.map(
         (key, value) => MapEntry(key.toString(), value == true),
@@ -264,7 +252,7 @@ Future<void> _detectAndSetCodecCapabilities() async {
     // meantime and the retries are the same recovery a degenerate answer
     // gets.
     PlatformDetection.setMediaCodecCapabilities(withAvcFloor(const {}));
-    unawaited(_retryCodecCapsOffLaunchPath(channel));
+    unawaited(_retryCodecCapsOffLaunchPath());
   }
 }
 
@@ -521,6 +509,10 @@ void main() async {
   }
 
   await configureDependencies();
+
+  // Settled before the router can ask, since the first navigation is what
+  // would otherwise open the wizard on an install that predates it.
+  await GetIt.instance<UserPreferences>().markSetupWizardMigrated();
 
   // Registered before runApp so a CarPlay-only launch (no window scene, no
   // widgets) can browse and start playback.

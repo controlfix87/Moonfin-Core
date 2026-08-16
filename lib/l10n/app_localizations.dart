@@ -18999,6 +18999,132 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'How far one mouse wheel notch scrolls'**
   String get scrollSensitivitySubtitle;
+
+  /// Leaves the first-run setup wizard without answering anything
+  ///
+  /// In en, this message translates to:
+  /// **'Skip setup'**
+  String get setupSkip;
+
+  /// Passes on one setup question and moves to the next
+  ///
+  /// In en, this message translates to:
+  /// **'Not now'**
+  String get setupNotNow;
+
+  /// Setup wizard question for the media bar style
+  ///
+  /// In en, this message translates to:
+  /// **'How should the top of your Home screen look?'**
+  String get setupMediaBarQuestion;
+
+  /// Setup wizard question for the home row style
+  ///
+  /// In en, this message translates to:
+  /// **'How should your rows look?'**
+  String get setupHomeRowsQuestion;
+
+  /// Setup wizard question for the detail screen style
+  ///
+  /// In en, this message translates to:
+  /// **'How should a movie or show look when you open it?'**
+  String get setupDetailQuestion;
+
+  /// Heading of the final setup wizard screen
+  ///
+  /// In en, this message translates to:
+  /// **'You\'re set. Here\'s what else is in here.'**
+  String get setupTourQuestion;
+
+  /// Name of the original layout, offered in the setup wizard
+  ///
+  /// In en, this message translates to:
+  /// **'Classic'**
+  String get setupStyleClassic;
+
+  /// Name of the newer layout, offered in the setup wizard
+  ///
+  /// In en, this message translates to:
+  /// **'Modern'**
+  String get setupStyleModern;
+
+  /// What the classic home row style gives you
+  ///
+  /// In en, this message translates to:
+  /// **'Compact. More rows on screen at once.'**
+  String get setupRowsClassicHint;
+
+  /// What the modern home row style gives you
+  ///
+  /// In en, this message translates to:
+  /// **'Larger cards with titles underneath.'**
+  String get setupRowsModernHint;
+
+  /// What the classic detail screen style gives you
+  ///
+  /// In en, this message translates to:
+  /// **'Everything centred in one stack.'**
+  String get setupDetailClassicHint;
+
+  /// What the modern detail screen style gives you
+  ///
+  /// In en, this message translates to:
+  /// **'Cinematic, with tabs for cast and extras.'**
+  String get setupDetailModernHint;
+
+  /// Label above the theme swatches on the final setup screen
+  ///
+  /// In en, this message translates to:
+  /// **'Pick a look'**
+  String get setupPickALook;
+
+  /// One-line description of SyncPlay on the final setup screen
+  ///
+  /// In en, this message translates to:
+  /// **'Watch in step with friends'**
+  String get setupTourSyncPlayHint;
+
+  /// One-line description of requests on the final setup screen
+  ///
+  /// In en, this message translates to:
+  /// **'Ask for what is missing'**
+  String get setupTourRequestsHint;
+
+  /// One-line description of Live TV on the final setup screen
+  ///
+  /// In en, this message translates to:
+  /// **'Guide and recordings'**
+  String get setupTourLiveTvHint;
+
+  /// One-line description of the settings tile on the final setup screen
+  ///
+  /// In en, this message translates to:
+  /// **'Everything else, any time'**
+  String get setupTourSettingsHint;
+
+  /// Starts the first-run setup wizard again from settings
+  ///
+  /// In en, this message translates to:
+  /// **'Run setup again'**
+  String get runSetupAgain;
+
+  /// Media bar style option: Bookshelf
+  ///
+  /// In en, this message translates to:
+  /// **'Bookshelf'**
+  String get mediaBarModeBookshelf;
+
+  /// Media bar style option: Gallery
+  ///
+  /// In en, this message translates to:
+  /// **'Gallery'**
+  String get mediaBarModeGallery;
+
+  /// Media bar style option: Banner
+  ///
+  /// In en, this message translates to:
+  /// **'Banner'**
+  String get mediaBarModeBanner;
 }
 
 class _AppLocalizationsDelegate
